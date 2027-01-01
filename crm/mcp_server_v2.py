@@ -109,7 +109,7 @@ class MCPServerV2:
                 }
             },
             'serverInfo': {
-                'name': "Bussy'note MCP Server v2",
+                'name': "BusyNote MCP Server v2",
                 'version': '2.0.0',
                 'devMode': DEV_MODE
             }

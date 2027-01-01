@@ -1,13 +1,13 @@
-Kvietimas prisijungti prie Bussy'note
+Kvietimas prisijungti prie BusyNote
 
 Sveiki,
 
-Jūs buvote pakviesti prisijungti prie Bussy'note sistemos.
+Jūs buvote pakviesti prisijungti prie BusyNote sistemos.
 
 Sukurkite savo paskyrą spusteldami žemiau esančią nuorodą:
 {{ invitation_link }}
 
-Kas yra Bussy'note?
+Kas yra BusyNote?
 - Moderni klientų valdymo sistema
 - Lead'ų ir pardavimų pipeline valdymas
 - Automatiniai priminimai ir ataskaitos
@@ -20,4 +20,4 @@ Jei turite klausimų, susisiekite su mumis.
 
 Pagarbiai,
 {{ user.get_full_name|default:user.username }}
-Bussy'note komanda
+BusyNote komanda

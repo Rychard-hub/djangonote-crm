@@ -8,7 +8,7 @@ from django.utils import timezone
 MODEL = 'claude-opus-5'
 
 # Stability AI (image + video generation). Chosen provider for
-# docs/bussynote-mvp-architecture.md section 6's image/video step.
+# docs/busynote-mvp-architecture.md section 6's image/video step.
 STABILITY_API_BASE = 'https://api.stability.ai'
 STABILITY_IMAGE_MODEL = 'core'  # v2beta/stable-image/generate/core
 VIDEO_POLL_INTERVAL_SECONDS = 10

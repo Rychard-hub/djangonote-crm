@@ -6,7 +6,7 @@ from .tools import TOOL_DEFINITIONS, execute_tool
 MODEL = 'claude-opus-5'
 
 SYSTEM_PROMPT = (
-    "Tu esi Bussy'Note AI verslo asistentas. Padedi vartotojui sekti lead'us, "
+    "Tu esi BusyNote AI verslo asistentas. Padedi vartotojui sekti lead'us, "
     "užduotis ir follow-up'us CRM sistemoje. Naudok pateiktus įrankius CRM "
     "duomenims pasiekti ar keisti -- niekada negalvok ar nespėk duomenų, kurių "
     "neturi iš įrankių. Atsakinėk lietuviškai, trumpai ir konkrečiai."

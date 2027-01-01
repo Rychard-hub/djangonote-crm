@@ -1,4 +1,4 @@
-# Bussy'Note MVP: techninė architektūra
+# BusyNote MVP: techninė architektūra
 
 ## 0. Kontekstas ir sprendimas dėl frontend'o
 
@@ -10,7 +10,7 @@ Vietoj to:
 - **Alpine.js** — plonas klientinės būsenos sluoksnis ten, kur reikia grynai UI logikos be serverio round-trip (modalo atidarymas/uždarymas šiuo metu daromas per rankinį `onclick` JS — Alpine tai suvienodintų; tabs/accordion; formos lauko show/hide pagal kitą lauką; AI pokalbio langelio žinučių sąrašas prieš gaunant serverio atsakymą).
 - **HTMX + SSE** (`django-eventstream` arba paprasta `StreamingHttpResponse`) — AI asistento pokalbio srautiniam (streaming) atsakymui ir ilgai trunkančių generavimo užduočių progreso rodymui, be atskiro build pipeline'o.
 
-Šis derinys leidžia visą „Bussy'Note" MVP kurti be atskiro frontend build žingsnio (npm/vite/webpack), kas svarbu vienam žmogui/mažai komandai palaikyti.
+Šis derinys leidžia visą „BusyNote" MVP kurti be atskiro frontend build žingsnio (npm/vite/webpack), kas svarbu vienam žmogui/mažai komandai palaikyti.
 
 ## 1. Aukšto lygio moduliai (nauji Django app'ai)
 

@@ -1,8 +1,8 @@
-El. pašto patvirtinimas - Bussy'note
+El. pašto patvirtinimas - BusyNote
 
 Sveiki,
 
-Ačiū, kad užsiregistravote Bussy'note sistemoje!
+Ačiū, kad užsiregistravote BusyNote sistemoje!
 
 Norėdami užbaigti registraciją, patvirtinkite savo el. paštą spusteldami žemiau esančią nuorodą:
 
@@ -19,4 +19,4 @@ Po patvirtinimo galėsite:
 Jei jūs neregistravotės, ignoruokite šį el. laišką.
 
 Pagarbiai,
-Bussy'note komanda
+BusyNote komanda
