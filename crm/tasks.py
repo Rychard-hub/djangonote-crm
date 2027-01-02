@@ -8,75 +8,84 @@ from django.core.mail import send_mail
 from django.conf import settings
 from django.template.loader import render_to_string
 from django.utils import timezone
-from django.db import models
+from django.db import models, transaction
 from celery import shared_task
 from .models import Lead, Activity, Profile
 from .services import TwilioNotConfigured, send_sms
 
 logger = logging.getLogger(__name__)
 
+AUTO_REMINDER_ACTION = 'auto_reminder'
+
+
+def _claim_reminder(lead, days_until):
+    """
+    Record that this reminder is being sent; return None if it already was.
+
+    A lead gets at most two reminders per follow-up date: one in advance and
+    one on the day itself. The row lock makes concurrent or redelivered runs
+    of the task wait here and then see the record, so they don't send twice.
+    The lock is released before the email goes out.
+    """
+    when = 'tą pačią dieną' if days_until == 0 else 'iš anksto'
+    with transaction.atomic():
+        Lead.objects.select_for_update().get(pk=lead.pk)
+        activity, created = Activity.objects.get_or_create(
+            lead=lead,
+            action=AUTO_REMINDER_ACTION,
+            details=f'Automatinis priminimas apie {lead.next_follow_up:%Y-%m-%d} ({when})',
+            defaults={'created_by': lead.owner},
+        )
+    return activity if created else None
+
+
 @shared_task(name='crm.tasks.send_follow_up_reminders')
 def send_follow_up_reminders():
     """
-    Send follow-up reminders for leads that need attention
+    Email lead owners about upcoming follow-ups. Safe to run more than once.
     """
-    today = timezone.now().date()
-    tomorrow = today + timedelta(days=1)
-    
-    # Get leads that need follow-up today or tomorrow
-    leads_needing_followup = Lead.objects.filter(
-        next_follow_up__date__in=[today, tomorrow],
-        status__in=['new', 'contacted', 'proposal']
-    ).select_related('owner')
-    
+    today = timezone.localdate()
+
+    leads = Lead.objects.filter(
+        next_follow_up__gte=today,
+        status__in=['new', 'contacted', 'proposal'],
+        owner__is_active=True,
+    ).exclude(owner__email='').select_related('owner', 'owner__profile')
+
     sent_count = 0
-    
-    for lead in leads_needing_followup:
+
+    for lead in leads:
+        claim = None
         try:
-            # Get user's profile for reminder preferences
-            profile = Profile.objects.filter(user=lead.owner).first()
-            
-            if profile and profile.reminder_days:
-                # Check if we should send reminder based on user's preference
-                days_until_followup = (lead.next_follow_up.date() - today).days
-                
-                if days_until_followup <= profile.reminder_days:
-                    # Send email reminder
-                    subject = f"Follow-up Reminder: {lead.name}"
-                    
-                    context = {
-                        'lead': lead,
-                        'days_until': days_until_followup,
-                        'user': lead.owner,
-                    }
-                    
-                    message = render_to_string('crm/email/follow_up_reminder.txt', context)
-                    html_message = render_to_string('crm/email/follow_up_reminder.html', context)
-                    
-                    send_mail(
-                        subject=subject,
-                        message=message,
-                        from_email=settings.DEFAULT_FROM_EMAIL,
-                        recipient_list=[lead.owner.email],
-                        html_message=html_message,
-                        fail_silently=False,
-                    )
-                    
-                    # Log the activity
-                    Activity.objects.create(
-                        lead=lead,
-                        action='reminder_sent',
-                        details=f"Follow-up reminder sent to {lead.owner.email}",
-                        created_by=lead.owner
-                    )
-                    
-                    sent_count += 1
-                    logger.info(f"Follow-up reminder sent for lead {lead.id} to {lead.owner.email}")
-            
-        except Exception as e:
-            logger.error(f"Error sending follow-up reminder for lead {lead.id}: {str(e)}")
-    
-    logger.info(f"Follow-up reminders completed. Sent {sent_count} reminders.")
+            profile = getattr(lead.owner, 'profile', None)
+            reminder_days = profile.reminder_days if profile else 1
+            days_until = (lead.next_follow_up - today).days
+            if not reminder_days or days_until > reminder_days:
+                continue
+
+            claim = _claim_reminder(lead, days_until)
+            if claim is None:
+                continue
+
+            context = {'lead': lead, 'days_until': days_until, 'user': lead.owner}
+            send_mail(
+                # A newline in the name would make Django refuse the subject
+                subject=f"Follow-up Reminder: {' '.join(lead.name.split())}",
+                message=render_to_string('crm/email/follow_up_reminder.txt', context),
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[lead.owner.email],
+                html_message=render_to_string('crm/email/follow_up_reminder.html', context),
+                fail_silently=False,
+            )
+            sent_count += 1
+            logger.info("Follow-up reminder sent for lead %s", lead.pk)
+        except Exception:
+            logger.exception("Error sending follow-up reminder for lead %s", lead.pk)
+            if claim is not None:
+                # Not sent, so let the next run try again
+                claim.delete()
+
+    logger.info("Follow-up reminders completed. Sent %s reminders.", sent_count)
     return f"Sent {sent_count} follow-up reminders"
 
 @shared_task(name='crm.tasks.send_daily_reports')

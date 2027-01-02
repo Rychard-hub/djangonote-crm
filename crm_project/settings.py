@@ -14,6 +14,8 @@ from pathlib import Path
 from datetime import timedelta
 import os
 
+from celery.schedules import crontab
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -249,15 +251,23 @@ CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler'
 CELERY_BEAT_SCHEDULE = {
     'send-follow-up-reminders': {
         'task': 'crm.tasks.send_follow_up_reminders',
-        'schedule': 60.0,  # Every minute for testing
+        'schedule': crontab(hour=8, minute=0),  # Every day at 08:00 (CELERY_TIMEZONE)
+        # Drop the message if no worker picks it up the same day
+        'options': {'expire_seconds': 12 * 3600},
     },
+    # Switched off on purpose: neither has ever run in production. Enabling
+    # them starts emailing every user daily / deleting activities older than
+    # 180 days. They stay listed because the schedule is stored in the
+    # database, where removing an entry here would leave it running.
     'send-daily-reports': {
         'task': 'crm.tasks.send_daily_reports',
-        'schedule': 86400.0,  # Every day
+        'schedule': crontab(hour=8, minute=0),
+        'enabled': False,
     },
     'cleanup-old-activities': {
         'task': 'crm.tasks.cleanup_old_activities',
-        'schedule': 604800.0,  # Every week
+        'schedule': crontab(hour=3, minute=0, day_of_week='sunday'),
+        'enabled': False,
     },
 }
 

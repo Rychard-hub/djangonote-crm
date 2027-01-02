@@ -32,8 +32,8 @@
                     {% if lead.company %}<li><strong>Company:</strong> {{ lead.company }}</li>{% endif %}
                     {% if lead.email %}<li><strong>Email:</strong> {{ lead.email }}</li>{% endif %}
                     {% if lead.phone %}<li><strong>Phone:</strong> {{ lead.phone }}</li>{% endif %}
-                    <li><strong>Status:</strong> {{ lead.status_display }}</li>
-                    <li><strong>Follow-up Date:</strong> {{ lead.next_follow_up|date:"Y-m-d H:i" }}</li>
+                    <li><strong>Status:</strong> {{ lead.get_status_display }}</li>
+                    <li><strong>Follow-up Date:</strong> {{ lead.next_follow_up|date:"Y-m-d" }}</li>
                     {% if lead.budget %}<li><strong>Budget:</strong> €{{ lead.budget }}</li>{% endif %}
                     {% if lead.notes %}<li><strong>Notes:</strong> {{ lead.notes }}</li>{% endif %}
                 </ul>
