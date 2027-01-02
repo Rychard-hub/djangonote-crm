@@ -9,7 +9,8 @@ This app deploys to Railway as three services built from the same repo and
 - **worker** service -- runs Celery tasks (AI content generation, PDF
   generation, follow-up emails, ...)
 - **beat** service -- fires the scheduled tasks in `CELERY_BEAT_SCHEDULE`
-  (follow-up reminders, daily reports, cleanup)
+  (follow-up reminders every day at 08:00 Vilnius time; daily reports and
+  activity cleanup are listed there but switched off)
 
 File storage (generated images/videos/PDFs) goes to **Cloudflare R2**
 rather than local disk, since Railway containers have an ephemeral
@@ -66,6 +67,19 @@ deploy too, via the Railway CLI or a one-off shell:
 railway run python manage.py migrate --settings=crm_project.settings_production
 railway run python manage.py createsuperuser --settings=crm_project.settings_production
 ```
+
+### Old messages in the `crm` queue
+
+Until January 2027 scheduled tasks were sent to a Redis queue named `crm`
+that no worker read, so old messages piled up there. Nothing reads or adds
+to it any more. Once the new **beat** is running, free the memory with:
+
+```
+celery -A crm_project purge -Q crm -f
+```
+
+Never start a worker with `-Q crm` before that: it would run the whole
+backlog.
 
 ## 5. Environment variables
 

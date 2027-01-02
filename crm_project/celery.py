@@ -27,10 +27,9 @@ app.conf.update(
     enable_utc=True,
 )
 
-# Task routing
-app.conf.task_routes = {
-    'crm.tasks.*': {'queue': 'crm'},
-}
+# Every task uses the default "celery" queue, the one the worker listens to.
+# Don't route tasks back to "crm": no worker ever read that queue, and it
+# still holds a backlog of old reminder messages (see RAILWAY.md).
 
 # Task priorities
 app.conf.task_default_priority = 5

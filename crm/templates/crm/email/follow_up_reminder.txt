@@ -9,8 +9,8 @@ Lead Details:
 - Company: {{ lead.company|default:"Not specified" }}
 - Email: {{ lead.email|default:"Not specified" }}
 - Phone: {{ lead.phone|default:"Not specified" }}
-- Status: {{ lead.status_display }}
-- Follow-up Date: {{ lead.next_follow_up|date:"Y-m-d H:i" }}
+- Status: {{ lead.get_status_display }}
+- Follow-up Date: {{ lead.next_follow_up|date:"Y-m-d" }}
 {% if lead.budget %}
 - Budget: €{{ lead.budget }}
 {% endif %}
