@@ -81,7 +81,7 @@ def _send_verification_email(request, user):
     message = render_to_string('crm/email/email_verification.txt', {'verification_link': verification_link})
     try:
         send_mail(
-            "Patvirtinkite savo el. paštą - Bussy'note",
+            "Patvirtinkite savo el. paštą - BusyNote",
             message,
             settings.DEFAULT_FROM_EMAIL,
             [user.email],

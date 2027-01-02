@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{% block title %}Bussy'Note{% endblock %}</title>
+<title>{% block title %}BusyNote{% endblock %}</title>
 <script>
 (function () {
   var t = localStorage.getItem('bn-theme') || 'light';
@@ -20,7 +20,7 @@
   <div class="bn-auth-panel">
     <a class="bn-brand" href="{% url 'login' %}" style="text-decoration:none">
       <span class="bn-brand-mark">B</span>
-      <span class="bn-brand-name">Bussy<em>'Note</em></span>
+      <span class="bn-brand-name">Busy<em>Note</em></span>
     </a>
     <div>
       <h1 class="bn-auth-headline">{% block headline %}{% blocktranslate %}Kiekvienas klientas — <em>vienoje užrašinėje.</em>{% endblocktranslate %}{% endblock %}</h1>

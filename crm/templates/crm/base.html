@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{% block title %}Bussy'Note{% endblock %}</title>
+<title>{% block title %}BusyNote{% endblock %}</title>
 <script>
 (function () {
   var t = localStorage.getItem('bn-theme') || 'light';
@@ -26,7 +26,7 @@
   <aside class="bn-sidebar">
     <a class="bn-brand" href="{% url 'dashboard' %}">
       <span class="bn-brand-mark">B</span>
-      <span class="bn-brand-name">Bussy<em>'Note</em></span>
+      <span class="bn-brand-name">Busy<em>Note</em></span>
     </a>
 
     <div class="bn-org">
@@ -117,7 +117,7 @@
     <header class="bn-topbar-mobile">
       <a class="bn-brand" href="{% url 'dashboard' %}">
         <span class="bn-brand-mark" style="width:28px;height:28px;font-size:20px">B</span>
-        <span class="bn-brand-name" style="font-size:16px">Bussy<em>'Note</em></span>
+        <span class="bn-brand-name" style="font-size:16px">Busy<em>Note</em></span>
       </a>
       <button type="button" class="bn-icon-btn" data-theme-toggle aria-label="{% translate 'Keisti temą' %}">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-theme-icon></svg>

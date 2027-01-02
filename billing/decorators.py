@@ -12,7 +12,7 @@ def require_plan_feature(feature_code):
 
     No plan currently has a non-empty `features` list, so nothing is gated
     by this yet -- it's here for ai_content/assistant to use once built,
-    per docs/bussynote-mvp-architecture.md sections 6-7, without every new
+    per docs/busynote-mvp-architecture.md sections 6-7, without every new
     app having to re-derive the organization -> subscription -> plan check.
     """
     def decorator(view_func):

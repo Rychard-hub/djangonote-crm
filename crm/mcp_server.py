@@ -67,7 +67,7 @@ class MCPServer:
                 'tools': {}
             },
             'serverInfo': {
-                'name': "Bussy'note MCP Server",
+                'name': "BusyNote MCP Server",
                 'version': '1.0.0'
             }
         }

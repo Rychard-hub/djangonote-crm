@@ -84,7 +84,7 @@ export const InviteView: React.FC = () => {
             Paskyra sukurta!
           </h2>
           <p className="text-gray-600 mb-4">
-            Sėkmingai prisijungėte prie Bussy'note
+            Sėkmingai prisijungėte prie BusyNote
           </p>
           <p className="text-sm text-gray-500">
             Perkeliate į dashboard...
@@ -103,7 +103,7 @@ export const InviteView: React.FC = () => {
             Sukurk naują paskyrą
           </h1>
           <p className="text-gray-600 mt-2">
-            Jūs buvote pakviesti prisijungti prie Bussy'note
+            Jūs buvote pakviesti prisijungti prie BusyNote
           </p>
         </div>
 
