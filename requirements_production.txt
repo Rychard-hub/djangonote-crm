@@ -16,6 +16,9 @@ redis==5.0.1
 
 # Celery
 celery==5.3.6
+# Celery leaves kombu unpinned. Newer releases need redis-py 6+, which celery 5.3.6
+# does not support, and crash the worker and beat on start. Upgrade all three together.
+kombu==5.3.7
 django-celery-beat==2.9.0
 django-celery-results==2.6.0
 
